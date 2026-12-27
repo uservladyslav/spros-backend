@@ -5,20 +5,21 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import pl.spros.entity.Restaurant;
 import pl.spros.repository.RestaurantRepository;
+import pl.spros.service.RestaurantService;
 
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/restaurants")
 public class RestaurantController {
-    private final RestaurantRepository restaurantRepository;
-    public RestaurantController(RestaurantRepository restaurantRepository){
-        this.restaurantRepository = restaurantRepository;
+    private final RestaurantService restaurantService;
+    public RestaurantController(RestaurantService restaurantService){
+        this.restaurantService = restaurantService;
     }
 
     @GetMapping
     public List<Restaurant> all(){
-        return restaurantRepository.findAll();
+        return restaurantService.findAll();
     }
 
 }
