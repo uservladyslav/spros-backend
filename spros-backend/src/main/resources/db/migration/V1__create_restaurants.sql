@@ -1,0 +1,6 @@
+CREATE TABLE restaurants (
+    id BIGSERIAL PRIMARY KEY,
+    slug VARCHAR(255) NOT NULL UNIQUE,
+    name VARCHAR(255) NOT NULL,
+    city VARCHAR(255) NOT NULL
+);
