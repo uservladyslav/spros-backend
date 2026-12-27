@@ -2,6 +2,7 @@ package pl.spros.service;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import pl.spros.entity.Restaurant;
+import pl.spros.exception.NotFoundException;
 import pl.spros.repository.RestaurantRepository;
 
 import java.util.List;
@@ -17,4 +18,9 @@ public class RestaurantService {
         return restaurantRepository.findAll();
     }
 
+    @Transactional(readOnly = true)
+    public Restaurant bySlug(String slug){
+        return restaurantRepository.findBySlugAndActiveTrue(slug)
+                .orElseThrow(() -> new NotFoundException("Restaurant not found: " + slug));
+    }
 }
